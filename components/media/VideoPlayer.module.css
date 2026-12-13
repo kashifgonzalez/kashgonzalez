@@ -1,0 +1,127 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+}
+
+.screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px 12px;
+  font-family: var(--font-fragment-mono), monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.muted {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* One quiet text row, like the rest of the site. */
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 16px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.bar button:disabled {
+  color: var(--fg-muted);
+  cursor: default;
+}
+
+.time {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin seek line: 1px track, white fill drawn with background-size. */
+.seek {
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background:
+    linear-gradient(#fff, #fff) left center / 0% 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)) left center / 100% 1px no-repeat;
+  cursor: pointer;
+}
+
+.seek:disabled {
+  cursor: default;
+}
+
+.seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+}
+
+.seek::-moz-range-thumb {
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+}
+
+.seek::-moz-range-track {
+  background: transparent;
+}
+
+.seek:disabled::-webkit-slider-thumb {
+  background: transparent;
+}
+
+.seek:disabled::-moz-range-thumb {
+  background: transparent;
+}
+
+/* Full screen: black page, video fitted, controls along the bottom edge. */
+.player[data-full] {
+  background: #000;
+  padding: var(--edge);
+}
+
+.player[data-full] .screen {
+  background: #000;
+}
+
+@media (max-width: 809.98px) {
+  .time {
+    display: none;
+  }
+}

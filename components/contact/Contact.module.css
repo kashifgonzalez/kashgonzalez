@@ -1,0 +1,478 @@
+/* Measured from the template's Contact page.
+   1440×900: details column x 20 from y 152 (label + value, 27px between groups);
+             panel x 385, y 152, 820 wide, ends 76px above the bottom, #0b0b0b, padding 20/24.
+             Rows: 16px padding, number 40 / label 160 / field; 1px dividers.
+             Send bar 40 tall, #1e1e1e muted → #d3d3d3 dark text once ready, white on hover.
+   834×1112: panel full width from y 168, details in 4 columns underneath.
+   375×812:  panel from y 223, label above field, details stacked underneath. */
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #030f11;
+  animation: fadeIn var(--t-backdrop) var(--ease-enter) both;
+}
+
+/* No WebGL: a still, soft version of the same look. */
+.grain[data-fallback] {
+  background:
+    radial-gradient(60% 50% at 30% 70%, rgba(150, 150, 150, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 80% 25%, rgba(150, 150, 150, 0.25), transparent 70%),
+    #030f11;
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--card-w) minmax(0, 820px);
+  grid-template-areas: "details panel";
+  column-gap: var(--col-gap);
+  align-items: start;
+  padding: 152px var(--edge) 76px;
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+/* ---- details column ---- */
+.details {
+  grid-area: details;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.details dd {
+  margin: 0;
+  color: var(--fg);
+}
+
+.details a {
+  color: var(--fg);
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  margin-top: 4.5px;
+  background: var(--fg);
+  flex: none;
+}
+
+/* ---- panel ---- */
+.panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 228px);
+  min-height: 560px;
+  padding: 20px 24px 24px;
+  background: #0b0b0b;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 23px;
+}
+
+.panelHead h2 {
+  color: var(--fg);
+}
+
+.panelHead p {
+  margin-top: 2px;
+}
+
+.meta {
+  flex: none;
+}
+
+.form {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 40px 160px minmax(0, 1fr);
+  align-items: start;
+  padding: 16px 0 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rowTall {
+  flex: 1 1 auto;
+  min-height: 140px;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.num,
+.label {
+  padding-top: 8px;
+}
+
+.rowTall .num,
+.rowTall .label {
+  padding-top: 0;
+}
+
+.label {
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+}
+
+.input {
+  display: block;
+  width: calc(100% + 8px);
+  height: 32px;
+  margin-left: -8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  caret-color: var(--fg);
+}
+
+.input::placeholder {
+  color: var(--fg-muted);
+  opacity: 1;
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 0;
+}
+
+.input[aria-invalid="true"] {
+  outline: 1px solid rgba(255, 138, 128, 0.7);
+}
+
+.input[aria-invalid="true"]:focus {
+  outline-color: #ff8a80;
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+/* Native fields keep their own autofill colours unless told otherwise. */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--fg);
+  -webkit-box-shadow: 0 0 0 40px #0b0b0b inset;
+}
+
+.textarea {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 100px;
+  padding-top: 0;
+  padding-bottom: 8px;
+  resize: none;
+  line-height: inherit;
+}
+
+.textarea:focus {
+  padding-top: 0;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.select[data-empty] {
+  color: var(--fg-muted);
+}
+
+.select option {
+  background: #111;
+  color: var(--fg);
+}
+
+.chevron {
+  position: absolute;
+  top: 12px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.error {
+  margin-top: 6px;
+  color: #ff8a80;
+}
+
+/* Honeypot: off screen, not display:none (some bots skip hidden fields). */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.notice {
+  min-height: 24px;
+  padding-top: 8px;
+}
+
+.notice p {
+  color: var(--fg);
+}
+
+.noticeError {
+  color: #ff8a80 !important;
+}
+
+.noticeLink {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: currentColor;
+  transition: text-decoration-color var(--t-quick) var(--ease-out);
+}
+
+.noticeLink:hover {
+  text-decoration-color: var(--fg-muted);
+}
+
+/* ---- send bar ---- */
+.submit {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 40px;
+  margin-top: 16px;
+  padding: 0 12px;
+  background: #1e1e1e;
+  color: var(--fg-muted);
+  text-align: left;
+  transition:
+    background-color var(--t-quick) var(--ease-out),
+    color var(--t-quick) var(--ease-out);
+}
+
+.submit[data-ready] {
+  background: #d3d3d3;
+  color: var(--ink);
+}
+
+.submit[data-ready]:hover,
+.submit[data-ready]:focus-visible {
+  background: #fff;
+}
+
+.submit:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.submit[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.square {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+
+.square[data-pulse] {
+  animation: pulse 1.2s var(--ease-fade) infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* ---- entrance (same rise as the other pages) ---- */
+.enter {
+  animation: enterUp var(--t-enter) var(--ease-enter) var(--d, 0s) both;
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .grain,
+  .square[data-pulse] {
+    animation: none;
+  }
+}
+
+/* ---- tablet: panel full width, details in four columns below ---- */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .scroll {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 140px,
+      #000 168px,
+      #000 calc(100% - 64px),
+      transparent calc(100% - 40px)
+    );
+  }
+
+  .layout {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "panel panel panel panel";
+    row-gap: 42px;
+    padding: 168px var(--edge) 76px;
+  }
+
+  .panel {
+    height: calc(100dvh - 248px);
+    min-height: 600px;
+  }
+
+  .details {
+    grid-area: auto;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* ---- phone: everything in one column ---- */
+@media (max-width: 809.98px) {
+  .scroll {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 200px,
+      #000 223px,
+      #000 calc(100% - 104px),
+      transparent calc(100% - 80px)
+    );
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "panel" "details";
+    row-gap: 42px;
+    padding: 223px var(--edge) 112px;
+  }
+
+  .panel {
+    height: auto;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .panelHead {
+    margin-bottom: 15px;
+  }
+
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .num,
+  .label {
+    padding-top: 0;
+  }
+
+  .control {
+    grid-column: 1 / -1;
+  }
+
+  .rowTall {
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+
+  .textarea {
+    height: 200px;
+    flex: none;
+  }
+
+  .details {
+    gap: 27px;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "about/portrait": {
+    "type": "image",
+    "width": 2000,
+    "height": 1500,
+    "src": "/media/about/portrait-2000.6b93a1a6.webp",
+    "srcSet": "/media/about/portrait-640.6b93a1a6.webp 640w, /media/about/portrait-1080.6b93a1a6.webp 1080w, /media/about/portrait-1600.6b93a1a6.webp 1600w, /media/about/portrait-2000.6b93a1a6.webp 2000w"
+  },
+  "about/portrait-square": {
+    "type": "image",
+    "width": 640,
+    "height": 640,
+    "src": "/media/about/portrait-square-640.7e600a53.webp",
+    "srcSet": "/media/about/portrait-square-640.7e600a53.webp 640w"
+  }
+}

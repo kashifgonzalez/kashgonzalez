@@ -1,0 +1,115 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  outline: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lists {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Fragment Mono 12 / 1.3, uppercase, white (template) */
+.row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #fff;
+  font-family: var(--font-fragment-mono), "Fragment Mono", ui-monospace, monospace;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.3em;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.rowRight {
+  left: auto;
+  right: 0;
+  justify-content: flex-end;
+}
+
+.label {
+  display: inline-block;
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  margin-top: -4px;
+  opacity: 0;
+}
+
+.marker[data-dir="right"] {
+  left: 0;
+}
+
+.marker[data-dir="left"] {
+  right: 0;
+}
+
+/* No-WebGL fallback */
+.fallback {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 calc(50vw - min(13.5vw, 23vh * 1.34));
+}
+
+.fallback::-webkit-scrollbar {
+  display: none;
+}
+
+.fallbackCard {
+  flex: 0 0 min(27vw, 46vh * 1.34);
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.fallbackCaption {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  font-family: var(--font-fragment-mono), monospace;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+@media (max-width: 809.98px) {
+  .fallback {
+    padding: 0 10vw;
+  }
+
+  .fallbackCard {
+    flex-basis: 80vw;
+  }
+}

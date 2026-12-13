@@ -1,0 +1,63 @@
+/* Measured from the template: line 1px, rail 4× wide, 0.6s back / 1.2s forward. */
+.host {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400%;
+  height: 100%;
+  display: flex;
+  transform: translateX(0);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.rail > span {
+  flex: 1 1 0;
+}
+
+.rail > span:nth-child(odd) {
+  background: currentColor;
+}
+
+@media (hover: hover) {
+  .host:hover .rail {
+    transform: translateX(75%);
+    transition-duration: 1.2s;
+  }
+}
+
+.host:focus-visible .rail {
+  transform: translateX(75%);
+  transition-duration: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    transition: none;
+  }
+}
+
+/* Touch screens: a larger, invisible tap area around this small link/button (an empty
+   ::after box). Nothing visible moves; sizes stop it overlapping neighbouring targets. */
+@media (pointer: coarse) {
+  .host::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+  }
+}

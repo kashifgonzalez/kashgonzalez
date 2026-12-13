@@ -1,0 +1,193 @@
+/* Top row on desktop: [menu card 340][25][title, fills][25][location 350] */
+.header {
+  position: fixed;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 10;
+  display: flex;
+  gap: var(--col-gap);
+  pointer-events: none;
+}
+
+.cardSpace {
+  flex: 0 0 var(--card-w);
+}
+
+.titleRow {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.title {
+  min-width: 0;
+  color: var(--fg);
+  letter-spacing: normal;
+}
+
+/* Breadcrumb: "Selected Work" (muted, hover underline) > project name */
+.crumb {
+  color: var(--fg-muted);
+  letter-spacing: normal;
+  pointer-events: auto;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-out);
+}
+
+.crumb:hover {
+  color: var(--fg);
+}
+
+.sep {
+  color: var(--fg-muted);
+}
+
+/* Template: breadcrumb fades up 10px, 0.8s, after 0.5s */
+.enter {
+  animation: enterUp var(--t-enter) var(--ease-enter) 0.5s both;
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}
+
+.location {
+  flex: 0 0 350px;
+  color: var(--fg-muted);
+}
+
+.footer {
+  position: fixed;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: var(--edge);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.copy {
+  color: var(--fg);
+  letter-spacing: normal;
+}
+
+.role {
+  color: var(--fg-muted);
+}
+
+.socials {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+}
+
+.socials a {
+  color: var(--fg);
+}
+
+/* Phone layout: card spans the width, title and location stack beneath it,
+   copyright above the social links at the bottom. */
+@media (max-width: 809.98px) {
+  .header {
+    top: calc(var(--edge) + 112px + 12px);
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cardSpace {
+    display: none;
+  }
+
+  .location {
+    flex: none;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  /* name + copyright on the first line, role on the second (footer = 53px tall) */
+  .copy {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.6em;
+  }
+
+  .role {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+/* Tablet: the 350px location column would squeeze the title, so it shrinks to its text. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .location {
+    flex: 0 0 auto;
+  }
+}
+
+/* Optional middle column (About's list). Template at 1440: title 234 wide, list from x 644. */
+.aside {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.header[data-aside] .titleRow {
+  flex: 0 1 234px;
+}
+
+/* Tablet: title and list take their text width, location takes the rest (template at 834). */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .header[data-aside] .titleRow,
+  .header[data-aside] .aside {
+    flex: 0 0 auto;
+  }
+
+  .header[data-aside] .location {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .header[data-aside] .titleRow,
+  .aside {
+    flex: none;
+  }
+}
+
+/* Touch screens: a larger, invisible tap area around this small link/button (an empty
+   ::after box). Nothing visible moves; sizes stop it overlapping neighbouring targets. */
+@media (pointer: coarse) {
+  .header .crumb::after {
+    top: -12px; /* 24px below the menu card */
+  }
+
+  .socials a {
+    position: relative;
+  }
+
+  .socials a::after {
+    content: "";
+    position: absolute;
+    inset: -14px -7px; /* links are 14px apart */
+  }
+}

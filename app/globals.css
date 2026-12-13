@@ -1,0 +1,174 @@
+/* Design tokens measured from the reference template */
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --fg-muted: rgba(255, 255, 255, 0.5);
+  --card: #efefef;
+  --ink: #111;
+  --ink-muted: rgba(17, 17, 17, 0.5);
+
+  --edge: 20px; /* outer page margin */
+  --col-gap: 25px; /* gap between header columns */
+  --card-w: 340px;
+
+  --text-size: 12px;
+  --text-line: 1.3em;
+  --text-track: -0.02em;
+
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-menu: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* page entrances and fades */
+  --ease-fade: cubic-bezier(0.65, 0, 0.35, 1); /* image crossfades */
+
+  /* Shared timings. Slower one-off values (image crossfades, carousel, project
+     opening) are kept where they are on purpose: they're part of the template's pacing. */
+  --t-quick: 0.3s; /* hovers, colour changes */
+  --t-enter: 0.8s; /* text rising in */
+  --t-backdrop: 1.4s; /* page backgrounds fading in */
+
+  --focus: var(--fg); /* keyboard focus outline colour */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: var(--text-size);
+  line-height: var(--text-line);
+  letter-spacing: var(--text-track);
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Site chrome (menu card, title row, footer). On the homepage it stays hidden while the
+   loader runs, then fades in as the carousel opens. */
+[data-chrome] {
+  transition: opacity 0.9s var(--ease-enter);
+}
+
+main[data-loading] [data-chrome] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-chrome] {
+    transition: none;
+  }
+
+  /* Safety net: anything without its own reduced-motion rule finishes instantly. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Phones turned sideways (or any phone screen under 540px tall): the fixed header block alone
+   would fill the screen, leaving no room for the page. Content pages are laid out at a normal
+   portrait phone height instead and the page scrolls. The homepage carousel is left as is. */
+@media (max-width: 809.98px) and (max-height: 540px) {
+  body:not(:has(main[data-carousel])) {
+    position: relative;
+    min-height: 640px;
+  }
+
+  body:not(:has(main[data-carousel])) main {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+  body:not(:has(main[data-carousel])) main [data-chrome] {
+    position: absolute;
+  }
+}
+
+/* Keyboard users: first Tab stop. Hidden until focused, then shown in the menu card's colours. */
+.skip-link {
+  position: fixed;
+  top: var(--edge);
+  left: 50%;
+  z-index: 100;
+  padding: 8px 10px;
+  background: var(--card);
+  color: var(--ink);
+  --focus: var(--ink);
+  transform: translate(-50%, calc(-100% - var(--edge) - 4px));
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+}
+
+/* Where the skip link lands: an empty marker just before the page's own content, so the
+   next Tab goes past the menu. */
+.skip-target {
+  position: absolute;
+  outline: none;
+}

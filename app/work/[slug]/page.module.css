@@ -1,0 +1,27 @@
+/* One fixed-height screen. Absolute (not fixed) so the opening transition can slot
+   between the backdrop and the gallery. */
+.page {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  --strip-top: max(33.3dvh, 190px);
+  --strip-h: min(36dvh, calc(100dvh - var(--strip-top) - 150px));
+}
+
+@media (max-width: 809.98px) {
+  .page {
+    --strip-top: max(33.3dvh, 250px);
+    --strip-h: min(36dvh, calc(100dvh - var(--strip-top) - 170px));
+  }
+}
+
+/* Short phone screens scroll a 640px-tall layout (globals.css): use its strip sizes. */
+@media (max-width: 809.98px) and (max-height: 540px) {
+  .page {
+    --strip-top: 250px;
+    --strip-h: 220px;
+  }
+}

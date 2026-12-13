@@ -1,0 +1,134 @@
+/* Vertical rhythm measured from the template at 1440×900:
+   meta 45px above the strip, strip at 1/3 of the height and 36% tall, info 30px below. */
+.backdrop,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop {
+  z-index: 1;
+  overflow: hidden;
+  animation: fadeIn var(--t-backdrop) var(--ease-enter) 0.15s both;
+}
+
+.bgLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.bgLayer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shade {
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.meta,
+.info {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  color: var(--fg);
+}
+
+.meta {
+  top: calc(var(--strip-top) - 45px);
+}
+
+.strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  top: var(--strip-top);
+  height: var(--strip-h);
+}
+
+.info {
+  top: calc(var(--strip-top) + var(--strip-h) + 30px);
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 380px;
+  max-width: 100%;
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.action {
+  flex: none;
+  color: var(--fg);
+}
+
+.enter {
+  animation: enterUp var(--t-enter) var(--ease-enter) both;
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .enter {
+    animation: none;
+  }
+}
+
+/* Touch screens: a larger, invisible tap area around this small link/button (an empty
+   ::after box). Nothing visible moves; sizes stop it overlapping neighbouring targets. */
+@media (pointer: coarse) {
+  .action {
+    position: relative;
+  }
+
+  .action::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+  }
+}
+
+/* Phones: if the overview is longer than the space above the footer, it scrolls (with the
+   same soft fade as About and Services) instead of running underneath the footer. */
+@media (max-width: 809.98px) {
+  .info {
+    bottom: calc(var(--edge) + 53px + 16px);
+    margin-top: -14px; /* room inside the scroll box for Play reel's larger tap area */
+    padding-top: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+  }
+
+  .info::-webkit-scrollbar {
+    display: none;
+  }
+}

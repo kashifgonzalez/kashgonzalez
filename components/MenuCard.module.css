@@ -1,0 +1,257 @@
+/* Geometry measured from the template: 340px wide, 112px closed, 230px open,
+   padding 8 14 12 10, 48px portrait, 14px gap, rows at +84 and +128. */
+.card {
+  position: fixed;
+  top: var(--edge);
+  left: var(--edge);
+  z-index: 20;
+  width: var(--card-w);
+  padding: 8px 14px 12px 10px;
+  /* Idle: frosted glass. The edge is an inset shadow, not a border, so the size never changes. */
+  --glass-ink: #fff;
+  --glass-muted: rgba(255, 255, 255, 0.6);
+  --c-ink: var(--glass-ink);
+  --c-muted: var(--glass-muted);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: var(--c-ink);
+  transition:
+    background-color var(--glass-t),
+    box-shadow var(--glass-t),
+    -webkit-backdrop-filter var(--glass-t),
+    backdrop-filter var(--glass-t);
+  --glass-t: 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  --focus: var(--c-ink);
+}
+
+/* Solid: menu open, or hovered / keyboard-focused on devices with a real pointer.
+   (Touch screens have no hover, so there it turns solid only while the menu is open.) */
+.card[data-open="true"] {
+  --c-ink: var(--ink);
+  --c-muted: var(--ink-muted);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0);
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover,
+  .card:focus-within {
+    --c-ink: var(--ink);
+    --c-muted: var(--ink-muted);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* Text colours fade with the panel (each element transitions its own colour). */
+.name,
+.role,
+.toggle,
+.cta {
+  transition: color var(--glass-t);
+}
+
+.identity {
+  display: flex;
+  gap: 14px;
+  height: 48px;
+  align-items: flex-start;
+}
+
+.portrait {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  background: #c9c9c9;
+}
+
+.portrait > * {
+  background: #c9c9c9;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  color: var(--c-ink);
+}
+
+.role {
+  color: var(--c-muted);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  height: 16px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-ink);
+}
+
+/* "+" that turns into "×" */
+.icon {
+  position: relative;
+  /* centre on the capital letters, not the line box (caps sit ~1px high in DM Mono) */
+  top: -1px;
+  width: 9px;
+  height: 9px;
+  transition: transform 0.5s var(--ease-menu);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 1.25px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* The × reads lower than the + (its arms meet in a point), so it lifts 1px more to sit on
+   the middle of the capitals (cap centre ≈ 110.0px vs icon centre 111.0px, measured). */
+.card[data-open="true"] .icon {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.cta {
+  color: var(--c-muted);
+}
+
+.cta:hover {
+  color: var(--c-ink);
+}
+
+/* Fold-out navigation: height animates from 0 to auto via grid rows. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-menu);
+}
+
+.card[data-open="true"] .fold {
+  grid-template-rows: 1fr;
+}
+
+.nav {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.9px;
+}
+
+.nav::before {
+  content: "";
+  display: block;
+  height: 25.4px; /* first link sits 28px below the menu row */
+  flex: none;
+}
+
+.link {
+  color: var(--c-ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    color var(--glass-t),
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.card[data-open="true"] .link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.12s + var(--i) * 0.04s);
+}
+
+.link[aria-current="page"] {
+  color: var(--c-ink);
+}
+
+@media (max-width: 809.98px) {
+  .card {
+    width: calc(100% - 2 * var(--edge));
+  }
+
+  /* Phones: links ~25px apart (desktop 18.5px) so each gets a 24px+ tap area without
+     overlapping. The spacer shrinks by the same amount, so the first link stays put. */
+  .nav {
+    gap: 9.4px;
+    /* room inside the clipped fold for the last link's tap area; the negative margin keeps
+       the card the same height */
+    padding-bottom: 5px;
+    margin-bottom: -5px;
+  }
+
+  .nav::before {
+    height: 18.9px;
+  }
+
+  .link {
+    position: relative;
+  }
+
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: -4.7px -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .icon,
+  .link {
+    transition: none !important;
+  }
+
+  .card,
+  .name,
+  .role,
+  .toggle,
+  .cta {
+    transition-duration: 0.01s;
+  }
+}
+
+/* Touch screens: a larger, invisible tap area around this small link/button (an empty
+   ::after box). Nothing visible moves; sizes stop it overlapping neighbouring targets. */
+@media (pointer: coarse) {
+  .toggle,
+  .cta {
+    position: relative;
+  }
+
+  .toggle::after,
+  .cta::after {
+    content: "";
+    position: absolute;
+    inset: -14px -8px -12px; /* 28px below the photo, 24px above the page title */
+  }
+}

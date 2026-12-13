@@ -1,0 +1,9 @@
+/* The homepage is one fixed screen: no page scroll, nothing can overflow sideways. */
+.home {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}

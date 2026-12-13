@@ -1,0 +1,216 @@
+/* Measured from the template's About page.
+   1440×900: blocks 376px down (41.8%), left x 20 / right x 1070, both 350 wide;
+             centre mark centred on the screen.
+   834×1112: blocks 198px down, two equal columns (x 20 and x 442, 373 wide).
+   375×812:  everything stacked in one column under the header. */
+.page {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- backdrop: full-screen portrait ---- */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  animation: fadeIn var(--t-backdrop) var(--ease-enter) 0.15s both;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-fade);
+}
+
+.layer[data-on="true"] {
+  opacity: 1;
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+/* ---- text ---- */
+.muted {
+  color: var(--fg-muted);
+}
+
+.stack,
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.left p + p {
+  margin-top: 6px;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cta > span {
+  color: var(--fg-muted);
+}
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.body a {
+  pointer-events: auto;
+}
+
+.left,
+.right {
+  position: absolute;
+  top: max(41.8dvh, 150px);
+  width: 350px;
+}
+
+.left {
+  left: var(--edge);
+}
+
+.right {
+  right: var(--edge);
+}
+
+.closing {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 23px);
+}
+
+.note {
+  position: absolute;
+  z-index: 5;
+  right: var(--edge);
+  bottom: calc(var(--edge) + 16px + 14px);
+  color: var(--fg-muted);
+  text-align: right;
+}
+
+/* ---- motion (the site's shared rise-in) ---- */
+.enter {
+  animation: enterUp var(--t-enter) var(--ease-enter) var(--d, 0s) both;
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .enter {
+    animation: none;
+  }
+
+  .layer {
+    transition: none;
+  }
+}
+
+/* ---- tablet: two equal columns under the menu card, closing line below ---- */
+@media (max-width: 1199.98px) {
+  .body {
+    inset: 198px var(--edge) 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 49px;
+  }
+
+  .left,
+  .right,
+  .closing {
+    position: static;
+    width: auto;
+  }
+
+  .closing {
+    grid-column: 1 / -1;
+    align-self: start;
+    margin-top: clamp(48px, 14dvh, 220px);
+  }
+}
+
+/* ---- phone: one column below the stacked header, scrolls if it has to ---- */
+@media (max-width: 809.98px) {
+  .body {
+    inset: 310px var(--edge) calc(var(--edge) + 53px + 14px + 16px + 14px);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 14px 0 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    pointer-events: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 24px), transparent);
+  }
+
+  .body::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* one left-aligned column on phones, so the closing line follows it */
+  .closing {
+    margin-top: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .note {
+    left: var(--edge);
+    bottom: calc(var(--edge) + 53px + 14px);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

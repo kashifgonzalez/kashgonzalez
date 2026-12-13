@@ -1,0 +1,161 @@
+/* Rows, filters and description use Fragment Mono 400 like the template's Work list. */
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--font-fragment-mono), ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  outline: none;
+}
+
+.root:focus-visible {
+  outline: 1px solid var(--fg-muted);
+  outline-offset: -1px;
+}
+
+.tabs {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  white-space: nowrap;
+}
+
+.tab {
+  color: var(--fg-muted);
+  transition: color var(--t-quick) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    color: var(--fg);
+  }
+}
+
+.tab[aria-pressed="true"] {
+  color: var(--fg);
+}
+
+.desc {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  color: var(--fg);
+  opacity: 0;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.preview {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.layer img,
+.previewVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.phLabel {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-size: var(--text-size);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.list {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+}
+
+.row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  visibility: hidden;
+  will-change: transform;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.row > span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--fg-muted);
+}
+
+/* Template entrances: fade up 10px over 0.8s, after 0.2s / 0.3s */
+.enter,
+.enterLate {
+  animation: enterUp var(--t-enter) var(--ease-enter) 0.2s both;
+}
+
+.enterLate {
+  animation-delay: 0.3s;
+}
+
+@keyframes enterUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .enterLate {
+    animation: none;
+  }
+}
+
+/* On touch screens the two filter rows sit 10px apart (4px more than with a mouse), so each
+   filter gets a 24px-tall tap area without overlapping its neighbours. */
+@media (pointer: coarse) {
+  .tabs {
+    row-gap: 10px;
+  }
+  .tabs .tab::after {
+    inset: -5px -7px;
+  }
+}
