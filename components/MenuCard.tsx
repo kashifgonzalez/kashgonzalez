@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { cta, nav, site } from "@/content/site";
 import { LetterSwap } from "./LetterSwap";
+import { Rail, railHost } from "./Rail";
 import { Media } from "./media/Media";
 import { playUiTick } from "./ProjectStack/tick";
 import { workConfig } from "./work/config";
@@ -89,13 +90,14 @@ export function MenuCard() {
             <Link
               key={item.href}
               href={item.href}
-              className={styles.link}
+              className={`${styles.link} ${railHost}`}
               style={{ ["--i" as string]: i }}
               aria-current={
                 pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)) ? "page" : undefined
               }
             >
               <LetterSwap text={item.label} />
+              <Rail />
             </Link>
           ))}
         </nav>

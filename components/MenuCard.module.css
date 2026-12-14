@@ -213,11 +213,7 @@
     height: 18.9px;
   }
 
-  .link {
-    position: relative;
-  }
-
-  .link::after {
+  .nav .link::after {
     content: "";
     position: absolute;
     inset: -4.7px -8px;
@@ -237,6 +233,14 @@
   .toggle,
   .cta {
     transition-duration: 0.01s;
+  }
+}
+
+/* Touch screens wider than a phone (tablets, touch laptops): the menu links keep desktop
+   spacing, so their tap areas only reach halfway into the gap (never into a neighbour). */
+@media (pointer: coarse) and (min-width: 810px) {
+  .nav .link::after {
+    inset: -1.4px -8px;
   }
 }
 
