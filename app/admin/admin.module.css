@@ -1,0 +1,247 @@
+/* Admin only. Same monochrome type and tokens as the public site, kept plain and legible.
+   Nothing here is loaded by public pages. */
+
+.root {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  padding: var(--edge);
+  padding-top: max(var(--edge), env(safe-area-inset-top));
+  padding-bottom: max(var(--edge), env(safe-area-inset-bottom));
+}
+
+/* Centred card for login, verify, forgot, reset and setup */
+.center {
+  min-height: calc(100svh - 2 * var(--edge));
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(100%, 380px);
+  background: var(--card);
+  color: var(--ink);
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-muted);
+}
+
+.title {
+  color: var(--ink);
+}
+
+.lead {
+  color: var(--ink-muted);
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--ink-muted);
+}
+
+.input {
+  font: inherit;
+  font-family: var(--font-fragment-mono), ui-monospace, monospace;
+  font-size: 16px; /* 16px stops phones zooming into the field */
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  border-radius: 0;
+  padding: 10px 12px;
+  width: 100%;
+  transition: border-color var(--t-quick) var(--ease-out);
+}
+
+.input:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+
+.code {
+  composes: input;
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.button {
+  background: var(--ink);
+  color: var(--card);
+  padding: 12px 14px;
+  text-align: center;
+  transition: opacity var(--t-quick) var(--ease-out);
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.quiet {
+  color: var(--ink-muted);
+  justify-self: start;
+  transition: color var(--t-quick) var(--ease-out);
+}
+
+.quiet:hover {
+  color: var(--ink);
+}
+
+.quiet:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.notice {
+  border-left: 2px solid var(--ink);
+  padding: 2px 0 2px 10px;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.error {
+  composes: notice;
+  border-left-color: #b00020;
+  color: #8a0019;
+}
+
+.qr {
+  background: #fff;
+  padding: 12px;
+  justify-self: center;
+  width: 196px;
+  height: 196px;
+}
+
+.secret {
+  font-family: var(--font-fragment-mono), ui-monospace, monospace;
+  text-transform: none;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+  user-select: all;
+}
+
+/* Dashboard shell */
+.shell {
+  display: grid;
+  gap: 32px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--fg-muted);
+}
+
+.nav span[aria-disabled="true"] {
+  cursor: default;
+}
+
+.panel {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.ok {
+  color: var(--fg);
+}
+
+.off {
+  color: var(--fg-muted);
+}
+
+.signOut {
+  color: var(--fg-muted);
+  transition: color var(--t-quick) var(--ease-out);
+}
+
+.signOut:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .button,
+  .quiet,
+  .signOut {
+    transition: none;
+  }
+}

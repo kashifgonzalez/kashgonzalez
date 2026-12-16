@@ -3,9 +3,10 @@
 Everything that must be finished or checked before the site goes public. Tick each box when done
 and note the device, browser version and date.
 
-**Status (Phase 7C):** the site is built and ready to deploy. It's kept out of search engines,
-and it isn't deployed yet. What's left needs the real media, your approvals, the domain, or
-accounts only you can create.
+**Status (16 Dec 2026):** the site is built and ready to deploy. It's kept out of search
+engines, and it isn't deployed yet. The content manager is **on hold and switched off**
+(CMS-PLAN.md, top): media is added in code as before. What's left needs the real media, your
+approvals, the domain, or accounts only you can create.
 
 ## ✅ Completed (no input needed)
 
@@ -31,8 +32,18 @@ accounts only you can create.
   - Static files resolve, file-name case is checked for Linux, and there are no hard-coded addresses.
   - No secrets are in the code, environment variables are documented (README + `.env.example`),
     and the Node.js version is pinned.
+- [x] **Content manager backend foundation (Phase 8B):**
+  - Admin login with two-step codes, password reset and logout.
+  - Server-side admin checks and database security rules.
+  - Private draft uploads straight to storage, and publish without redeploy.
+  - Content loader that falls back to the local files.
+  - Tested locally: production build, public pages unchanged, unauthorised access refused,
+    48 database permission checks, no exposed credentials. Details: CMS-PLAN.md § 12.
 
 ## 🟡 Needs your decision or approval
+
+- [ ] **Hosting plan (D8):** Vercel Hobby is for personal or non-commercial use only. Choose
+  Vercel Pro (~$20/month) or an alternative before launch (CMS-PLAN.md § 17).
 
 - [ ] **Social sharing image:** approve the interim card (`public/social/share-1200x630.jpg`) or
   supply a final 1200 × 630 image with the same name.
@@ -48,6 +59,10 @@ accounts only you can create.
 ## 🔵 Outstanding tasks
 
 ### Content and media (needs the real files)
+- [ ] **Video size:** videos live inside the project, which goes to GitHub and Vercel.
+  - Keep reels compressed (CMS-PLAN.md § 15).
+  - No single file over 100 MB, since GitHub refuses those.
+  - Check the total media size against Vercel's deployment limits before launch.
 - [ ] Integrate Kashif's actual travel reels and photography (MEDIA.md, `npm run media`).
 - [ ] Replace remaining placeholders and remove `placeholder: true` from each finished project.
   Finished projects then join the sitemap and become indexable automatically.
@@ -71,6 +86,13 @@ accounts only you can create.
   - Confirm Resend shows it as *Delivered*.
   - Not done until this passes.
 - [ ] Deploy to Vercel (README → Deploying to Vercel). Only after your go-ahead.
+
+### Content manager: on hold
+- [x] Supabase set up and verified live: login, two-step login, password recovery, and visitor
+  permissions.
+- [ ] Not needed while media is added in code. Revisit if Kashif wants to post on his own, or
+  if the video files make the project too large (see "Video size" above).
+- [ ] If it stays unused, delete the Supabase project, or let it pause by itself.
 
 ### Testing (on the deployed site, with final media)
 - [ ] Test Safari, Firefox, Edge, iOS and Android (table and checks below).

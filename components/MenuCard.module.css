@@ -110,11 +110,16 @@
 /* "+" that turns into "×" */
 .icon {
   position: relative;
-  /* centre on the capital letters, not the line box (caps sit ~1px high in DM Mono) */
-  top: -1px;
+  /* Centre on the capital letters, not the line box (caps sit high in DM Mono). -2.5px also
+     lands the 9px box on a whole pixel (flex centring leaves it on a half pixel), so the
+     bars render crisp instead of smeared half a pixel low. */
+  top: -2.5px;
   width: 9px;
   height: 9px;
   transition: transform 0.5s var(--ease-menu);
+  /* Keep it on its own layer all the time, so the browser doesn't re-snap it by a sub-pixel
+     when the spin starts and ends (that read as a 1px jump). */
+  will-change: transform;
 }
 
 .icon::before,
@@ -133,10 +138,9 @@
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-/* The × reads lower than the + (its arms meet in a point), so it lifts 1px more to sit on
-   the middle of the capitals (cap centre ≈ 110.0px vs icon centre 111.0px, measured). */
+/* Pure rotation around its own centre: the + turns into a × without moving. */
 .card[data-open="true"] .icon {
-  transform: translateY(-1px) rotate(45deg);
+  transform: rotate(45deg);
 }
 
 .cta {
