@@ -12,5 +12,23 @@
     "height": 640,
     "src": "/media/about/portrait-square-640.7e600a53.webp",
     "srcSet": "/media/about/portrait-square-640.7e600a53.webp 640w"
+  },
+  "projects/albania/film": {
+    "type": "video",
+    "src": "/media/projects/albania/film.31a4eec4.mp4",
+    "width": 1800,
+    "height": 1200,
+    "poster": "/media/projects/albania/film-poster-1800.8441ea7c.webp",
+    "posterSrcSet": "/media/projects/albania/film-poster-640.8441ea7c.webp 640w, /media/projects/albania/film-poster-1080.8441ea7c.webp 1080w, /media/projects/albania/film-poster-1600.8441ea7c.webp 1600w, /media/projects/albania/film-poster-1800.8441ea7c.webp 1800w",
+    "preview": "/media/projects/albania/film-preview.3baa4d01.mp4"
+  },
+  "projects/meliden-sunset/film": {
+    "type": "video",
+    "src": "/media/projects/meliden-sunset/film.25fd6f4d.mp4",
+    "width": 1800,
+    "height": 1200,
+    "poster": "/media/projects/meliden-sunset/film-poster-1800.cfc4db18.webp",
+    "posterSrcSet": "/media/projects/meliden-sunset/film-poster-640.cfc4db18.webp 640w, /media/projects/meliden-sunset/film-poster-1080.cfc4db18.webp 1080w, /media/projects/meliden-sunset/film-poster-1600.cfc4db18.webp 1600w, /media/projects/meliden-sunset/film-poster-1800.cfc4db18.webp 1800w",
+    "preview": "/media/projects/meliden-sunset/film-preview.f8d2be15.mp4"
   }
 }

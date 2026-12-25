@@ -139,6 +139,21 @@ const ph = {
 
 const entries: Project[] = [
   {
+    slug: "albania",
+    title: "Albania",
+    category: "Destination Story",
+    description: "From the patterned dome of a mosque to a boat threading its way between steep green mountains, a journey through Albania.",
+    featuredVideo: media("projects/albania/film", "A traveller beside a mountain river in Albania"),
+  },
+  {
+    slug: "meliden-sunset",
+    title: "Meliden Sunset",
+    destination: "North Wales",
+    category: "Cinematic Reel",
+    description: "A walk above Meliden at dusk, following the last light across the fields and out to sea.",
+    featuredVideo: media("projects/meliden-sunset/film", "Two people on a hill above Meliden as the sun sets over the coast"),
+  },
+  {
     slug: "coastline",
     title: "Coastline",
     category: "Cinematic Reel",

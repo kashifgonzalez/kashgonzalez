@@ -31,6 +31,8 @@ export function VideoPlayer({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const progressRef = useRef<SVGSVGElement>(null);
+  const seekRef = useRef<HTMLInputElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(startMuted);
   const [time, setTime] = useState(0);
@@ -90,7 +92,26 @@ export function VideoPlayer({
     else if (k === "f") toggleFull();
   };
 
-  const pct = duration ? (time / duration) * 100 : 0;
+  // Paint the slider at display refresh rate while the text clock updates in whole seconds.
+  const syncProgress = useCallback(() => {
+    const video = videoRef.current;
+    const seek = seekRef.current;
+    if (!video || !seek || !duration) return;
+    seek.valueAsNumber = video.currentTime;
+    progressRef.current?.style.setProperty("--progress", `calc(3.5px + (100% - 7px) * ${video.currentTime / duration})`);
+  }, [duration]);
+
+  useEffect(() => {
+    syncProgress();
+    if (!playing) return;
+    let frame: number;
+    function tick() {
+      syncProgress();
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, syncProgress]);
 
   return (
     <div
@@ -117,7 +138,7 @@ export function VideoPlayer({
             onClick={toggle}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+            onTimeUpdate={(e) => setTime(Math.floor(e.currentTarget.currentTime))}
             onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
             onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
           />
@@ -130,39 +151,49 @@ export function VideoPlayer({
       </div>
 
       <div className={styles.bar}>
-        <button type="button" onClick={toggle} disabled={!ready} aria-label={playing ? "Pause video" : "Play video"}>
+        <button type="button" onClick={toggle} data-width-label="Pause" disabled={!ready} aria-label={playing ? "Pause video" : "Play video"}>
           <LetterSwap text={playing ? "Pause" : "Play"} />
         </button>
         <button
           type="button"
           onClick={toggleMute}
+          data-width-label="Sound off"
           disabled={!ready}
           aria-pressed={!muted}
           aria-label={muted ? "Turn sound on" : "Turn sound off"}
         >
           <LetterSwap text={muted ? "Sound off" : "Sound on"} />
         </button>
-        <input
-          className={styles.seek}
-          type="range"
-          min={0}
-          max={duration || 0}
-          step={0.1}
-          value={Math.min(time, duration || 0)}
-          disabled={!ready || !duration}
-          aria-label="Seek"
-          aria-valuetext={`${fmt(time)} of ${fmt(duration)}`}
-          style={{ backgroundSize: `${pct}% 1px, 100% 1px` }}
-          onChange={(e) => {
-            const v = videoRef.current;
-            if (v) v.currentTime = Number(e.target.value);
-            setTime(Number(e.target.value));
-          }}
-        />
+        <div className={styles.timeline}>
+          <input
+            className={styles.seek}
+            type="range"
+            min={0}
+            max={duration || 0}
+            step="any"
+            ref={seekRef}
+            disabled={!ready || !duration}
+            aria-label="Seek"
+            aria-valuetext={`${fmt(time)} of ${fmt(duration)}`}
+            onChange={(e) => {
+              const v = videoRef.current;
+              if (v) v.currentTime = Number(e.target.value);
+              syncProgress();
+              setTime(Math.floor(e.target.valueAsNumber));
+            }}
+          />
+          <svg width="100%" height="16" aria-hidden="true" ref={progressRef}>
+            <rect y="8" width="100%" height="1" opacity="0.25" />
+            <rect y="8" height="1" style={{ width: "var(--progress, 0%)" }} />
+            {!!duration && (
+              <rect y="5" width="7" height="7" style={{ x: "var(--progress, 0%)", transform: "translateX(-3.5px)" }} />
+            )}
+          </svg>
+        </div>
         <span className={styles.time} aria-hidden="true">
           {fmt(time)} / {fmt(duration)}
         </span>
-        <button type="button" onClick={toggleFull} disabled={!ready} aria-label={full ? "Exit full screen" : "Full screen"}>
+        <button type="button" onClick={toggleFull} data-width-label="Full screen" disabled={!ready} aria-label={full ? "Exit full screen" : "Full screen"}>
           <LetterSwap text={full ? "Exit" : "Full screen"} />
         </button>
       </div>

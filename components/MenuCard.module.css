@@ -101,19 +101,17 @@
 }
 
 .toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  white-space: nowrap;
   color: var(--c-ink);
 }
 
 /* "+" that turns into "×" */
 .icon {
   position: relative;
-  /* Centre on the capital letters, not the line box (caps sit high in DM Mono). -2.5px also
-     lands the 9px box on a whole pixel (flex centring leaves it on a half pixel), so the
-     bars render crisp instead of smeared half a pixel low. */
-  top: -2.5px;
+  display: inline-block;
+  margin-left: 6px;
+  /* Align the centre of the rotating square with the label's cap height. */
+  vertical-align: calc(0.5cap - 4.5px);
   width: 9px;
   height: 9px;
   transition: transform 0.5s var(--ease-menu);
