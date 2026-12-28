@@ -102,6 +102,35 @@
   color: var(--fg);
 }
 
+.credit {
+  margin-left: 10px;
+}
+
+.credit a {
+  color: var(--fg-muted);
+}
+
+.credit a:hover,
+.credit a:focus-visible {
+  color: var(--fg);
+}
+
+/* Keep the original copyright and social row intact on narrow tablets. */
+@media (min-width: 810px) and (max-width: 1019.98px) {
+  .credit {
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .credit {
+    font-size: 10px;
+    letter-spacing: -0.02em;
+  }
+}
+
 /* Phone layout: card spans the width, title and location stack beneath it,
    copyright above the social links at the bottom. */
 @media (max-width: 809.98px) {
@@ -123,6 +152,14 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 5px;
+  }
+
+  .socials {
+    width: 100%;
+  }
+
+  .credit {
+    margin-left: auto;
   }
 
   /* name + copyright on the first line, role on the second (footer = 53px tall) */

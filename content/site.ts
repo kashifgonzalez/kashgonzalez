@@ -8,6 +8,7 @@ export const site = {
   name: "Kash Gonzalez",
   role: "Travel Content Creator & Visual Storyteller",
   location: "United Kingdom",
+  websiteCreditUrl: "https://sairahgonzalez.links.oplex.ai/websites.html",
   email: "kashifgonzalez@gmail.com",
   instagram: "https://www.instagram.com/kashprod_/",
   /** Shown in the small square in the top-left card. Leave src empty to show a placeholder.

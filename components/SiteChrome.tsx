@@ -82,6 +82,12 @@ export function SiteFooter() {
               </a>
             </li>
           ))}
+          <li className={styles.credit}>
+            <a href={site.websiteCreditUrl} target="_blank" rel="noopener noreferrer">
+              <LetterSwap text="Website by Sairah González" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
         </ul>
       </footer>
     </>
